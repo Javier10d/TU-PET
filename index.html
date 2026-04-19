@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tu Pet - Peluquería Canina y Estilismo en Valencia</title>
+    <style>
+        :root {
+            --primary: #0a7086; /* Turquesa oscuro del local */
+            --accent: #e67e22;  /* Naranja del logo */
+            --light-turq: #38b2ac; 
+            --light: #fdfdfd;
+            --text: #333;
+            --nav-height: 70px;
+        }
+
+        /* Suaviza el salto al navegar por los enlaces */
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--nav-height);
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--light);
+        }
+
+        ul { list-style: none; margin: 0; padding: 0; }
+        a { text-decoration: none; color: inherit; }
+
+        /* --- NAVEGACIÓN ESTILO SUSHI --- */
+        header.main-header {
+            background-color: white;
+            height: var(--nav-height);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            color: var(--text);
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        /* --- HERO / HEADER --- */
+        header.hero {
+            margin-top: var(--nav-height);
+            background: linear-gradient(rgba(10, 112, 134, 0.75), rgba(10, 112, 134, 0.75)), url('interior.png');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .badge {
+            background: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            display: inline-block;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .rating { color: #f1c40f; font-size: 1.2em; }
+
+        h2 {
+            color: var(--primary);
+            border-bottom: 3px solid var(--accent);
+            display: inline-block;
+            padding-bottom: 5px;
+            margin-top: 40px;
+        }
+
+        /* --- SERVICIOS Y GALERÍAS --- */
+        .service-group { margin-top: 40px; }
+
+        .service-title {
+            background: var(--primary);
+            color: white;
+            display: inline-block;
+            padding: 8px 25px;
+            border-radius: 0 20px 20px 0;
+            margin-bottom: 20px;
+            font-weight: bold;
+            box-shadow: 3px 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .gallery-item {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover { transform: translateY(-5px); }
+
+        .gallery-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-item-spa {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .gallery-img-contain {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .gallery-caption {
+            padding: 10px;
+            text-align: center;
+            font-size: 0.9em;
+            color: #666;
+            background: white;
+        }
+
+        /* --- HORARIO --- */
+        .schedule-table {
+            width: 100%;
+            max-width: 400px;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .schedule-table td {
+            padding: 12px 20px;
+            border-bottom: 1px solid #eee;
+        }
+        .schedule-table tr:last-child td { border-bottom: none; }
+        .day-name { font-weight: bold; color: var(--primary); }
+        .closed { color: #e74c3c; font-weight: bold; }
+
+        /* --- RESEÑAS --- */
+        .reviews {
+            background: #eefbff;
+            padding: 40px 20px;
+            border-radius: 20px;
+            margin-top: 50px;
+        }
+
+        .review-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            border: 1px solid #e0f2f1;
+        }
+
+        .likes {
+            color: var(--light-turq);
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-top: 10px;
+            display: inline-block;
+            background: #e0f2f1;
+            padding: 2px 10px;
+            border-radius: 10px;
+        }
+
+        /* --- CONTACTO --- */
+        .bottom-contact {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 50px 0;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            border: 1px solid #eee;
+        }
+
+        .btn {
+            background: var(--accent);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        .btn:hover { background: #d35400; transform: scale(1.05); }
+
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 50px;
+        }
+
+        /* --- RESPONSIVE MÓVIL --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: var(--nav-height);
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 2rem;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+                text-align: center;
+                gap: 1.5rem;
+            }
+
+            .nav-links.active { display: flex; }
+            .menu-toggle { display: block; }
+
+            .gallery { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .gallery-img { height: 180px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">Tu Pet</a>
+            <div class="menu-toggle" id="mobile-menu">☰</div>
+            <ul class="nav-links" id="nav-list">
+                <li><a href="#sobre-nosotros">Sobre Nosotros</a></li>
+                <li><a href="#local">Local</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#horario">Horario</a></li>
+                <li><a href="#reseñas">Reseñas</a></li>
+                <li><a href="#lugar">Lugar</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <header class="hero">
+        <div class="badge">Peluquería de Mascotas en Valencia</div>
+        <h1>Tu Pet - Estilismo de Mascotas</h1>
+        <div class="rating">★★★★★ 4.8 (122 reseñas)</div>
+        <p>Calidad, higiene y amor por los animales en Quatre Carreres</p>
+    </header>
+
+    <div class="container">
+        
+        <section id="sobre-nosotros">
+            <h2>Bienvenido a Tu Pet</h2>
+            <p>En <strong>Tu Pet</strong>, nos enorgullecemos de ofrecer un servicio de estilismo canino y felino de la más alta calidad en Valencia. Nuestro enfoque se centra en el bienestar animal, utilizando productos premium y técnicas de corte que respetan la morfología y salud del pelaje de cada mascota. Contamos con un espacio moderno, higienizado y seguro, diseñado para que tanto perros como gatos se sientan tranquilos durante su sesión de belleza.</p>
+        </section>
+
+        <div id="local" class="service-group">
+            <div class="service-title">📍 Nuestro Local</div>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="interior.png" alt="Interior Tu Pet" class="gallery-img">
+                    <div class="gallery-caption">Recepción y tienda</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="local2.png" alt="Exterior Tu Pet" class="gallery-img">
+                    <div class="gallery-caption">Exterior tienda</div>
+                </div>
+            </div>
+        </div>
+
+        <section id="servicios">
+            <div class="service-group">
+                <div class="service-title">✂️ Estilismo y Corte</div>
+                <div class="gallery">
+                    <div class="gallery-item"><img src="corte1.png" class="gallery-img"></div>
+                    <div class="gallery-item"><img src="corte2.png" class="gallery-img"></div>
+                    <div class="gallery-item"><img src="corte3.png" class="gallery-img"></div>
+                    <div class="gallery-item"><img src="corte4.png" class="gallery-img"></div>
+                    <div class="gallery-item"><img src="cortando.png" class="gallery-img"></div>
+                </div>
+            </div>
+
+            <div class="service-group">
+                <div class="service-title">🛁 Baño </div>
+                <div class="gallery-item-spa">
+                    <img src="lavado.png" alt="Lavado completo" class="gallery-img-contain">
+                    <div class="gallery-caption">Servicio de baño con secado a mano y productos premium</div>
+                </div>
+            </div>
+
+            <div class="service-group">
+                <div class="service-title">🧸 Alimentos y Juguetes</div>
+                <div class="gallery">
+                    <div class="gallery-item"><img src="comida.png" class="gallery-img"></div>
+                    <div class="gallery-item"><img src="comida2.png" class="gallery-img"></div>
+                </div>
+            </div>
+        </section>
+        <hr>
+        <section id="horario" style="text-align: center;">
+            <h2>Horario de Atención</h2>
+            <table class="schedule-table">
+                <tr><td class="day-name">Lunes</td><td>10:00 – 18:00</td></tr>
+                <tr><td class="day-name">Martes</td><td>10:00 – 18:00</td></tr>
+                <tr><td class="day-name">Miércoles</td><td>10:00 – 18:00</td></tr>
+                <tr><td class="day-name">Jueves</td><td class="closed">Cerrado</td></tr>
+                <tr><td class="day-name">Viernes</td><td>10:00 – 18:00</td></tr>
+                <tr><td class="day-name">Sábado</td><td class="closed">Cerrado</td></tr>
+                <tr><td class="day-name">Domingo</td><td class="closed">Cerrado</td></tr>
+            </table>
+        </section> <br>
+        <br>
+        <hr>
+        <section id="reseñas" class="reviews">
+            <h2>Opiniones de nuestros clientes</h2>
+            <div class="review-card">
+                <strong>Carla Grzon (Local Guide):</strong>
+                <p>"Me ha encantado! Súper amables respetuosos y lindos con los perritos! Me han dejado a mi motita de pelos toda guapa..."</p>
+                <span class="likes">👍 2 likes</span>
+            </div>
+            <div class="review-card">
+                <strong>Andrea Guillén Lapeña:</strong>
+                <p>"El servicio sigue siendo de 10. Trato amable y muy cariñosos con nuestros peluditos."</p>
+                <span class="likes">👍 1 like</span>
+            </div>
+            <div class="review-card">
+                <strong>Juan Carlos M.:</strong>
+                <p>"Excelente trato y profesionalidad. Se nota que les apasiona su trabajo y cuidan cada detalle con las mascotas. ¡Muy recomendable!"</p>
+                <span class="likes">👍 3 likes</span>
+            </div>
+            <div class="review-card">
+                <strong>Marta Sanmartín:</strong>
+                <p>"La mejor peluquería del barrio sin duda. Productos de calidad y mi perro sale siempre feliz y guapísimo."</p>
+                <span class="likes">👍 2 likes</span>
+            </div>
+            <a href="https://www.google.es/maps/place/Tu+Pet,+Estilismo+de+Mascotas,+Peluquer%C3%ADa+Canina,+Dog+Grooming+Salon./@39.4559232,-0.3602146,18z/data=!4m19!1m10!3m9!1s0xd6048c343437f8d:0x829af254e446fb47!2sTu+Pet,+Estilismo+de+Mascotas,+Peluquer%C3%ADa+Canina,+Dog+Grooming+Salon.!8m2!3d39.4558522!4d-0.360067!10e5!14m1!1BCgIgAQ!16s%2Fg%2F11c74fq5v2!3m7!1s0xd6048c343437f8d:0x829af254e446fb47!8m2!3d39.4558522!4d-0.360067!9m1!1b1!16s%2Fg%2F11c74fq5v2?entry=ttu&g_ep=EgoyMDI2MDQxNS4wIKXMDSoASAFQAw%3D%3D" class="btn" style="background:var(--primary); width:100%; box-sizing:border-box; text-align: center;" target="_blank">Ver mas reseñas</a>
+        </section>
+
+        <div id="lugar" class="bottom-contact">
+            <div class="card">
+                <h3>📍 Encuéntranos</h3>
+                <p>Carrer de les Brigades Internacionals, 2<br>46013 València</p>
+                <a href="https://www.google.es/maps/place/Tu+Pet,+Estilismo+de+Mascotas,+Peluquer%C3%ADa+Canina,+Dog+Grooming+Salon./@39.4559232,-0.3602146,18z/data=!4m17!1m10!3m9!1s0xd6048c343437f8d:0x829af254e446fb47!2sTu+Pet,+Estilismo+de+Mascotas,+Peluquer%C3%ADa+Canina,+Dog+Grooming+Salon.!8m2!3d39.4558522!4d-0.360067!10e5!14m1!1BCgIgAQ!16s%2Fg%2F11c74fq5v2!3m5!1s0xd6048c343437f8d:0x829af254e446fb47!8m2!3d39.4558522!4d-0.360067!16s%2Fg%2F11c74fq5v2?entry=ttu&g_ep=EgoyMDI2MDQxNS4wIKXMDSoASAFQAw%3D%3D" style="color:var(--light-turq); font-weight:bold;" target="_blank">Cómo llegar</a>
+            </div>
+            <div class="card">
+                <h3>📞 Cita Previa</h3>
+                <p>Teléfono y WhatsApp:</p>
+                <p><strong>633 75 10 72</strong></p>
+                <a href="tel:633751072" class="btn">LLAMAR AHORA</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p><strong>Tu Pet - Estilismo de Mascotas</strong></p>
+        <p>🏳️‍🌈 Espacio Amigable con la comunidad</p>
+        <p>© 2024 Valencia, España</p>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('mobile-menu');
+        const navList = document.getElementById('nav-list');
+
+        menuBtn.addEventListener('click', () => {
+            navList.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navList.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
